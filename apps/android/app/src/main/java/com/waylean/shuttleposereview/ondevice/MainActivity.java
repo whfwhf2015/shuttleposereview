@@ -151,7 +151,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(0xffF7F8F5);
 
         TextView title = new TextView(this);
-        title.setText("ShuttlePoseReview On-device");
+        title.setText("ShuttlePoseReview 本地版");
         title.setTextSize(24);
         title.setTextColor(0xff0B3D31);
         title.setGravity(Gravity.CENTER_VERTICAL);
@@ -162,14 +162,14 @@ public class MainActivity extends Activity {
         ));
 
         TextView subtitle = new TextView(this);
-        subtitle.setText("选择一段羽毛球视频，手机本地完成抽帧、MediaPipe Pose 推理和三项评分。默认最多处理前 60 秒，15fps 抽样。");
+        subtitle.setText("选择一段羽毛球视频，手机本地完成画面取样、姿态识别和三项评分。默认最多处理前 60 秒，每秒取样 15 帧。");
         subtitle.setTextSize(14);
         subtitle.setTextColor(0xff68716A);
         subtitle.setPadding(0, dp(8), 0, dp(14));
         root.addView(subtitle);
 
         pickButton = new Button(this);
-        pickButton.setText("选择视频并端上计算");
+        pickButton.setText("选择视频并本地分析");
         pickButton.setAllCaps(false);
         pickButton.setOnClickListener(v -> pickVideo());
         root.addView(pickButton, new LinearLayout.LayoutParams(
@@ -242,7 +242,7 @@ public class MainActivity extends Activity {
 
         LinearLayout hero = darkPanel();
         hero.addView(text("把打球视频变成动作复盘", 30, 0xffF2FFF7, Typeface.BOLD));
-        TextView intro = text("上传手机录制的视频，手机本地完成抽帧、姿态识别、动作窗口检测，并生成可查看的复盘工作台。", 15, 0xffA9C7BB, Typeface.NORMAL);
+        TextView intro = text("上传手机录制的视频，手机本地完成画面取样、姿态识别、动作片段识别，并生成可查看的复盘工作台。", 15, 0xffA9C7BB, Typeface.NORMAL);
         intro.setLineSpacing(dp(3), 1.0f);
         intro.setPadding(0, dp(14), 0, dp(18));
         hero.addView(intro);
@@ -256,7 +256,7 @@ public class MainActivity extends Activity {
         selectedFileLabel.setGravity(Gravity.CENTER);
         selectedFileLabel.setPadding(0, dp(6), 0, dp(4));
         uploader.addView(selectedFileLabel);
-        TextView hint = text("短视频复盘用于 60 秒内动作分析；长视频骨架只生成全程骨架标注。", 13, 0xffA9C7BB, Typeface.NORMAL);
+        TextView hint = text("短视频复盘用于 60 秒内动作分析；长视频骨架只生成全程动作骨架。", 13, 0xffA9C7BB, Typeface.NORMAL);
         hint.setGravity(Gravity.CENTER);
         hint.setPadding(dp(8), 0, dp(8), dp(16));
         uploader.addView(hint);
@@ -267,7 +267,7 @@ public class MainActivity extends Activity {
             updateReviewModeButtons();
         });
         modeRow.addView(shortModeButton, new LinearLayout.LayoutParams(0, dp(58), 1));
-        longModeButton = darkButton("长视频骨架\n只渲染骨架", false);
+        longModeButton = darkButton("长视频骨架\n只画动作骨架", false);
         longModeButton.setOnClickListener(v -> {
             longVideoMode = true;
             updateReviewModeButtons();
@@ -313,7 +313,7 @@ public class MainActivity extends Activity {
         progressTitle = text("排队中", 28, 0xffF2FFF7, Typeface.BOLD);
         progressTitle.setPadding(0, dp(18), 0, dp(8));
         progressCard.addView(progressTitle);
-        progressBody = text("等待端上处理开始。", 15, 0xffA9C7BB, Typeface.NORMAL);
+        progressBody = text("等待本地分析开始。", 15, 0xffA9C7BB, Typeface.NORMAL);
         progressBody.setLineSpacing(dp(3), 1.0f);
         progressCard.addView(progressBody);
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -333,7 +333,7 @@ public class MainActivity extends Activity {
         resultCard = darkPanel();
         LinearLayout sectionTitle = row();
         sectionTitle.addView(text("动作复盘", 24, 0xffF2FFF7, Typeface.BOLD), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        eventCountText = text("重发力窗口", 13, 0xff93F2C1, Typeface.BOLD);
+        eventCountText = text("重发力动作", 13, 0xff93F2C1, Typeface.BOLD);
         eventCountText.setGravity(Gravity.CENTER_VERTICAL | Gravity.RIGHT);
         sectionTitle.addView(eventCountText);
         resultCard.addView(sectionTitle);
@@ -422,7 +422,7 @@ public class MainActivity extends Activity {
         eventSummary = text("", 14, 0xffF2FFF7, Typeface.NORMAL);
         eventSummary.setLineSpacing(dp(3), 1.0f);
         timeline.addView(eventSummary, topMargin(dp(12)));
-        exportButton = darkButton("下载姿态合成视频", true);
+        exportButton = darkButton("下载带骨架的视频", true);
         exportButton.setEnabled(false);
         exportButton.setOnClickListener(v -> exportCurrentReview());
         timeline.addView(exportButton, topFixedMargin(dp(14), dp(54)));
@@ -569,11 +569,11 @@ public class MainActivity extends Activity {
             styleModeButton(shortModeButton, !longVideoMode);
         }
         if (longModeButton != null) {
-            longModeButton.setText(longVideoMode ? "✓ 长视频骨架\n只渲染骨架" : "长视频骨架\n只渲染骨架");
+            longModeButton.setText(longVideoMode ? "✓ 长视频骨架\n只画动作骨架" : "长视频骨架\n只画动作骨架");
             styleModeButton(longModeButton, longVideoMode);
         }
         if (pickButton != null) {
-            pickButton.setText(longVideoMode ? "输入视频并生成骨架" : "输入视频并开始复盘");
+            pickButton.setText(longVideoMode ? "输入视频并生成动作骨架" : "输入视频并开始复盘");
         }
     }
 
@@ -633,7 +633,7 @@ public class MainActivity extends Activity {
 
         LinearLayout actionCard = card();
         actionCard.addView(text("开始一次复盘", 20, COLOR_TEXT, Typeface.BOLD));
-        TextView intro = text("选择一段 60 秒内的训练视频，手机会抽帧、识别姿态并输出击球时机、发力链和回位恢复评分。", 14, COLOR_MUTED, Typeface.NORMAL);
+        TextView intro = text("选择一段 60 秒内的训练视频，手机会逐帧取样、识别姿态并输出击球时机、发力链和回位恢复评分。", 14, COLOR_MUTED, Typeface.NORMAL);
         intro.setLineSpacing(dp(2), 1.0f);
         intro.setPadding(0, dp(8), 0, dp(14));
         actionCard.addView(intro);
@@ -853,9 +853,9 @@ public class MainActivity extends Activity {
         progress.setProgress(0);
         resultCard.setVisibility(View.GONE);
         showScreen(processingScreen);
-        progressTitle.setText("初始化姿态模型");
+        progressTitle.setText("正在加载姿态识别模型");
         progressBody.setText("视频来源:\n" + source.label());
-        output.setText("初始化 MediaPipe Pose Landmarker...\n" + source.label());
+        output.setText("正在加载姿态识别模型...\n" + source.label());
 
         new Thread(() -> {
             long started = SystemClock.elapsedRealtime();
@@ -930,7 +930,7 @@ public class MainActivity extends Activity {
                         : buildReport(source.label(), durationMs, width, height, scaledWidth, scaledHeight, frames, elapsedMs, decodeMs, poseMs, scoreMs, summary);
                 String scoreText = currentLongMode ? "长视频骨架模式：不进行动作评分" : buildScoreSummary(summary);
                 String performanceText = buildPerformanceSummary(durationMs, width, height, scaledWidth, scaledHeight, frames, elapsedMs, decodeMs, poseMs, scoreMs);
-                String eventText = currentLongMode ? "已完成全程骨架渲染。此模式不统计重发力窗口，可直接播放或导出骨架合成视频。" : buildEventSummary(summary);
+                String eventText = currentLongMode ? "已完成全程动作骨架生成。此模式不统计重发力动作，可直接播放或导出带骨架的视频。" : buildEventSummary(summary);
                 String cachedVideoPath = copySourceToCache(source, cacheKey);
                 CachedReview cachedReview = new CachedReview(
                         cacheKey,
@@ -954,8 +954,8 @@ public class MainActivity extends Activity {
                 Log.i(TAG, report);
                 runOnUiThread(() -> {
                     progress.setProgress(100);
-                    progressTitle.setText(currentLongMode ? "骨架渲染完成" : "分析完成");
-                    progressBody.setText(currentLongMode ? "已完成长视频端上抽帧和姿态识别。" : "已完成端上抽帧、姿态识别和评分。");
+                    progressTitle.setText(currentLongMode ? "动作骨架生成完成" : "分析完成");
+                    progressBody.setText(currentLongMode ? "已完成长视频画面取样和姿态识别。" : "已完成画面取样、姿态识别和评分。");
                     displayCachedReview(cachedReview, null);
                 });
             } catch (Throwable t) {
@@ -963,7 +963,7 @@ public class MainActivity extends Activity {
                     progressTitle.setText("分析失败");
                     progressBody.setText(stackTraceText(t));
                 });
-                runOnUiThread(() -> output.setText("端上计算失败:\n" + stackTraceText(t)));
+                runOnUiThread(() -> output.setText("本地分析失败:\n" + stackTraceText(t)));
             } finally {
                 if (landmarker != null) {
                     landmarker.close();
@@ -991,7 +991,7 @@ public class MainActivity extends Activity {
             performanceSummary.setText(review.performanceText);
         }
         eventSummary.setText(status == null ? review.eventText : status + "\n" + review.eventText);
-        eventCountText.setText(review.longMode ? "长视频骨架" : review.summary.events.size() + " 个重发力窗口");
+        eventCountText.setText(review.longMode ? "长视频骨架" : review.summary.events.size() + " 个重发力动作");
         bindReviewVideoPath(review.videoPath, review.summary, review.frames);
         if (review.longMode) {
             renderLongPoseTimeline(review);
@@ -1002,7 +1002,7 @@ public class MainActivity extends Activity {
         }
         output.setText(review.report);
         if (exportButton != null) {
-            exportButton.setText(review.longMode ? "下载骨架标注视频" : "下载姿态合成视频");
+            exportButton.setText("下载带骨架的视频");
             exportButton.setEnabled(!TextUtils.isEmpty(review.videoPath) && !review.frames.isEmpty());
         }
         updateSlowMotionControls();
@@ -1417,7 +1417,7 @@ public class MainActivity extends Activity {
         String name = shortLabel(review.sourceLabel);
         String modeDetail = review.longMode
                 ? "长视频骨架 · " + review.frames.size() + " 帧"
-                : review.summary.events.size() + " 个重发力窗口";
+                : review.summary.events.size() + " 个重发力动作";
         String detail = format(review.durationMs / 1000.0) + "s"
                 + " · " + modeDetail
                 + " · " + cacheTimeText(review.key);
@@ -1441,7 +1441,7 @@ public class MainActivity extends Activity {
 
     private void renderLongPoseTimeline(CachedReview review) {
         timelineStrip.removeAllViews();
-        TextView item = text("长视频模式只生成全程骨架标注，不做重发力评分。", 14, 0xffA9C7BB, Typeface.NORMAL);
+        TextView item = text("长视频模式只生成全程动作骨架，不做重发力评分。", 14, 0xffA9C7BB, Typeface.NORMAL);
         item.setLineSpacing(dp(2), 1.0f);
         timelineStrip.addView(item);
     }
@@ -1449,8 +1449,8 @@ public class MainActivity extends Activity {
     private void showLongPoseStatus(CachedReview review) {
         selectedStroke = null;
         expandedEvidenceType = "";
-        strokeStatusTitle.setText("长视频骨架标注");
-        strokeStatusTime.setText("已抽样 " + review.frames.size() + " 帧 · " + Math.max(1, review.sampleFps) + "fps");
+        strokeStatusTitle.setText("长视频动作骨架");
+        strokeStatusTime.setText("已取样 " + review.frames.size() + " 帧 · 每秒 " + Math.max(1, review.sampleFps) + " 帧");
         timingValue.setText("击球时机\n未评分");
         chainValue.setText("发力链\n未评分");
         recoveryValue.setText("回位恢复\n未评分");
@@ -1494,9 +1494,9 @@ public class MainActivity extends Activity {
     private void renderTimeline(ReviewSummary summary) {
         timelineStrip.removeAllViews();
         if (summary.events.isEmpty()) {
-            TextView empty = text("未检测到明显重发力窗口", 14, 0xffA9C7BB, Typeface.NORMAL);
+            TextView empty = text("未检测到明显重发力动作", 14, 0xffA9C7BB, Typeface.NORMAL);
             timelineStrip.addView(empty);
-            eventSummary.setText("当前视频可复盘，但没有稳定识别到适合打分的重发力窗口。");
+            eventSummary.setText("当前视频可复盘，但没有稳定识别到适合打分的重发力动作。");
             return;
         }
         for (StrokeScore stroke : summary.events) {
@@ -1509,7 +1509,7 @@ public class MainActivity extends Activity {
             params.setMargins(0, 0, dp(8), 0);
             timelineStrip.addView(marker, params);
         }
-        eventSummary.setText("点击时间轴可跳转到对应重发力窗口；播放经过重发力窗口时会按当前设置自动慢放。");
+        eventSummary.setText("点击时间轴可跳转到对应重发力动作；播放经过重发力动作时会按当前设置自动慢放。");
     }
 
     private void exportCurrentReview() {
@@ -1534,7 +1534,7 @@ public class MainActivity extends Activity {
                 Uri saved = publishVideo(out);
                 runOnUiThread(() -> {
                     exportButton.setEnabled(true);
-                    eventSummary.setText("姿态合成视频已保存：\n" + (saved != null ? saved.toString() : out.getAbsolutePath()));
+                    eventSummary.setText("带骨架的视频已保存：\n" + (saved != null ? saved.toString() : out.getAbsolutePath()));
                 });
             } catch (Throwable exportError) {
                 Log.e(TAG, "pose video export failed", exportError);
@@ -1837,7 +1837,7 @@ public class MainActivity extends Activity {
         selectedStroke = stroke;
         expandedEvidenceType = "";
         if (stroke == null) {
-            strokeStatusTitle.setText("没有检测到重发力窗口");
+            strokeStatusTitle.setText("没有检测到重发力动作");
             strokeStatusTime.setText("建议使用近端球员清晰、身体完整入镜的视频。");
             timingValue.setText("击球时机\n--");
             chainValue.setText("发力链\n--");
@@ -1846,13 +1846,19 @@ public class MainActivity extends Activity {
             evidenceDetail.setVisibility(View.GONE);
             return;
         }
-        strokeStatusTitle.setText("第 " + (stroke.index + 1) + " 次重发力 · " + stroke.side);
+        strokeStatusTitle.setText("第 " + (stroke.index + 1) + " 次重发力 · " + sideLabel(stroke.side));
         strokeStatusTime.setText("时间点 " + format(stroke.timeSec) + "s");
         timingValue.setText("击球时机\n" + format(stroke.timing));
         chainValue.setText("发力链\n" + format(stroke.chain));
         recoveryValue.setText("回位恢复\n" + format(stroke.recovery));
         actionLevelValue.setText("综合质量参考：" + stroke.actionLevel + " · 综合 " + format(stroke.overall));
         evidenceDetail.setVisibility(View.GONE);
+    }
+
+    private static String sideLabel(String side) {
+        if ("left".equals(side)) return "左手";
+        if ("right".equals(side)) return "右手";
+        return side != null ? side : "--";
     }
 
     private void toggleEvidence(String type) {
@@ -1991,7 +1997,7 @@ public class MainActivity extends Activity {
             out.append(formatEvidenceItem(report.items.get(i)));
         }
         out.append("\n\n训练建议: ").append(report.suggestion);
-        out.append("\n提示: 结果来自端上姿态规则，会受视角、遮挡和球员远近影响，适合做动作复盘参考。");
+        out.append("\n提示: 结果来自手机本地的姿态分析，会受拍摄视角、身体遮挡和球员远近影响，适合作为动作复盘参考。");
         return out.toString();
     }
 
@@ -2250,33 +2256,33 @@ public class MainActivity extends Activity {
         double coverage = frames.isEmpty() ? 0 : poseFrames * 100.0 / frames.size();
         double fps = elapsedMs <= 0 ? 0 : frames.size() * 1000.0 / elapsedMs;
         return "视频 " + width + "x" + height + " · " + format(durationMs / 1000.0) + "s"
-                + "\n模型输入 " + scaledWidth + "x" + scaledHeight
-                + " · 覆盖 " + format(coverage) + "% (" + poseFrames + "/" + frames.size() + ")"
-                + "\n端上耗时 " + format(elapsedMs / 1000.0) + "s"
-                + " · 吞吐 " + format(fps) + " sampled fps"
-                + "\ndecode " + format(decodeMs / 1000.0) + "s"
-                + " · pose " + format(poseMs / 1000.0) + "s"
-                + " · score " + format(scoreMs / 1000.0) + "s";
+                + "\n分析尺寸 " + scaledWidth + "x" + scaledHeight
+                + " · 识别覆盖 " + format(coverage) + "% (" + poseFrames + "/" + frames.size() + ")"
+                + "\n本地耗时 " + format(elapsedMs / 1000.0) + "s"
+                + " · 处理速度 " + format(fps) + " 帧/秒"
+                + "\n解码 " + format(decodeMs / 1000.0) + "s"
+                + " · 姿态 " + format(poseMs / 1000.0) + "s"
+                + " · 评分 " + format(scoreMs / 1000.0) + "s";
     }
 
     private String buildEventSummary(ReviewSummary summary) {
         if (summary.events.isEmpty()) {
-            return "没有检测到足够明显的重发力窗口。建议换用近端球员清晰、身体完整入镜的视频。";
+            return "没有检测到足够明显的重发力动作。建议换用近端球员清晰、身体完整入镜的视频。";
         }
         StringBuilder builder = new StringBuilder();
-        builder.append("检测到 ").append(summary.events.size()).append(" 个重发力窗口");
+        builder.append("检测到 ").append(summary.events.size()).append(" 个重发力动作");
         int limit = Math.min(summary.events.size(), 8);
         for (int i = 0; i < limit; i++) {
             StrokeScore stroke = summary.events.get(i);
             builder.append("\n#").append(stroke.index + 1)
                     .append("  t=").append(format(stroke.timeSec)).append("s")
-                    .append("  ").append(stroke.side)
-                    .append("  timing ").append(format(stroke.timing))
-                    .append("  chain ").append(format(stroke.chain))
-                    .append("  recovery ").append(format(stroke.recovery));
+                    .append("  ").append(sideLabel(stroke.side))
+                    .append("  击球时机 ").append(format(stroke.timing))
+                    .append("  发力链 ").append(format(stroke.chain))
+                    .append("  回位恢复 ").append(format(stroke.recovery));
         }
         if (summary.events.size() > limit) {
-            builder.append("\n还有 ").append(summary.events.size() - limit).append(" 个窗口见下方明细。");
+            builder.append("\n还有 ").append(summary.events.size() - limit).append(" 个动作见下方明细。");
         }
         return builder.toString();
     }
@@ -2315,42 +2321,42 @@ public class MainActivity extends Activity {
         double fps = elapsedMs <= 0 ? 0 : frames.size() * 1000.0 / elapsedMs;
 
         StringBuilder builder = new StringBuilder();
-        builder.append("端上计算完成\n\n");
+        builder.append("本地分析完成\n\n");
         builder.append("视频来源:\n").append(sourceLabel).append("\n\n");
         builder.append("视频信息: ")
                 .append(width).append("x").append(height)
                 .append(", ").append(format(durationMs / 1000.0)).append("s\n");
-        builder.append("处理设置: 最多 60s, ").append(TARGET_FPS).append("fps 抽样\n");
-        builder.append("模型输入: ").append(scaledWidth).append("x").append(scaledHeight).append("\n");
-        builder.append("端上耗时: ").append(format(elapsedMs / 1000.0)).append("s\n");
-        builder.append("耗时拆分: decode=").append(format(decodeMs / 1000.0))
-                .append("s, pose=").append(format(poseMs / 1000.0))
-                .append("s, score=").append(format(scoreMs / 1000.0)).append("s\n");
-        builder.append("推理吞吐: ").append(format(fps)).append(" sampled fps\n");
-        builder.append("Pose 覆盖: ").append(format(coverage)).append("% (")
+        builder.append("处理设置: 最多 60 秒, 每秒取样 ").append(TARGET_FPS).append(" 帧\n");
+        builder.append("分析尺寸: ").append(scaledWidth).append("x").append(scaledHeight).append("\n");
+        builder.append("本地耗时: ").append(format(elapsedMs / 1000.0)).append("s\n");
+        builder.append("耗时拆分: 解码 ").append(format(decodeMs / 1000.0))
+                .append("s, 姿态 ").append(format(poseMs / 1000.0))
+                .append("s, 评分 ").append(format(scoreMs / 1000.0)).append("s\n");
+        builder.append("处理速度: ").append(format(fps)).append(" 帧/秒\n");
+        builder.append("姿态识别覆盖: ").append(format(coverage)).append("% (")
                 .append(poseFrames).append("/").append(frames.size()).append(")\n\n");
 
-        builder.append("检测到重发力窗口: ").append(summary.events.size()).append("\n");
+        builder.append("检测到重发力动作: ").append(summary.events.size()).append("\n");
         builder.append("平均击球时机: ").append(format(summary.avgTiming)).append("/100\n");
         builder.append("平均发力链: ").append(format(summary.avgChain)).append("/100\n");
         builder.append("平均回位恢复: ").append(format(summary.avgRecovery)).append("/100\n\n");
 
         if (summary.events.isEmpty()) {
-            builder.append("没有检测到足够明显的重发力窗口。建议选择近端球员清晰、5-20 秒、身体完整入镜的视频。\n");
+            builder.append("没有检测到足够明显的重发力动作。建议选择近端球员清晰、5-20 秒、身体完整入镜的视频。\n");
         } else {
             for (StrokeScore stroke : summary.events) {
                 builder.append("#").append(stroke.index + 1)
                         .append("  t=").append(format(stroke.timeSec)).append("s")
-                        .append("  side=").append(stroke.side)
-                        .append("\n  timing=").append(format(stroke.timing))
-                        .append("  chain=").append(format(stroke.chain))
-                        .append("  recovery=").append(format(stroke.recovery))
+                        .append("  ").append(sideLabel(stroke.side))
+                        .append("\n  击球时机=").append(format(stroke.timing))
+                        .append("  发力链=").append(format(stroke.chain))
+                        .append("  回位恢复=").append(format(stroke.recovery))
                         .append("\n");
             }
         }
-        builder.append("\n说明: 这是端上 PoC。当前用 ")
+        builder.append("\n说明: 这是手机本地试用版。当前每秒取样 ")
                 .append(TARGET_FPS)
-                .append("fps 抽样验证手机推理和评分闭环；正式版需要与 Python 30fps 输出做 golden parity。");
+                .append(" 帧以验证手机端的识别和评分流程；正式版需要与电脑端每秒 30 帧的输出做对齐校准。");
         return builder.toString();
     }
 
@@ -2378,22 +2384,22 @@ public class MainActivity extends Activity {
         double fps = elapsedMs <= 0 ? 0 : frames.size() * 1000.0 / elapsedMs;
 
         StringBuilder builder = new StringBuilder();
-        builder.append("长视频骨架渲染完成\n\n");
+        builder.append("长视频动作骨架生成完成\n\n");
         builder.append("视频来源:\n").append(sourceLabel).append("\n\n");
         builder.append("视频信息: ")
                 .append(width).append("x").append(height)
                 .append(", 原始 ").append(format(durationMs / 1000.0)).append("s")
                 .append(", 处理 ").append(format(processDurationMs / 1000.0)).append("s\n");
-        builder.append("处理设置: 最多 30 分钟, ").append(targetFps).append("fps 抽样\n");
-        builder.append("模型输入: ").append(scaledWidth).append("x").append(scaledHeight).append("\n");
-        builder.append("端上耗时: ").append(format(elapsedMs / 1000.0)).append("s\n");
-        builder.append("耗时拆分: decode=").append(format(decodeMs / 1000.0))
-                .append("s, pose=").append(format(poseMs / 1000.0)).append("s\n");
-        builder.append("推理吞吐: ").append(format(fps)).append(" sampled fps\n");
-        builder.append("Pose 覆盖: ").append(format(coverage)).append("% (")
+        builder.append("处理设置: 最多 30 分钟, 每秒取样 ").append(targetFps).append(" 帧\n");
+        builder.append("分析尺寸: ").append(scaledWidth).append("x").append(scaledHeight).append("\n");
+        builder.append("本地耗时: ").append(format(elapsedMs / 1000.0)).append("s\n");
+        builder.append("耗时拆分: 解码 ").append(format(decodeMs / 1000.0))
+                .append("s, 姿态 ").append(format(poseMs / 1000.0)).append("s\n");
+        builder.append("处理速度: ").append(format(fps)).append(" 帧/秒\n");
+        builder.append("姿态识别覆盖: ").append(format(coverage)).append("% (")
                 .append(poseFrames).append("/").append(frames.size()).append(")\n\n");
-        builder.append("说明: 长视频模式只生成全程骨架标注，用于快速复盘整段训练或对抗。")
-                .append("此模式不计算重发力窗口、慢动作和动作证据评分。");
+        builder.append("说明: 长视频模式只生成全程动作骨架，用于快速复盘整段训练或对抗。")
+                .append("此模式不计算重发力动作、慢动作和动作证据评分。");
         return builder.toString();
     }
 
@@ -2514,15 +2520,15 @@ public class MainActivity extends Activity {
                             int shownProcessed = processed;
                             runOnUiThread(() -> {
                                 progress.setProgress(pct);
-                                progressTitle.setText(longMode ? "正在生成骨架" : "正在分析动作");
+                                progressTitle.setText(longMode ? "正在生成动作骨架" : "正在分析动作");
                                 progressBody.setText("视频 " + originalWidth + "x" + originalHeight
-                                        + " · 模型输入 " + scaledWidth + "x" + scaledHeight
-                                        + "\n" + targetFps + "fps 抽样，已处理 " + shownProcessed
+                                        + " · 分析尺寸 " + scaledWidth + "x" + scaledHeight
+                                        + "\n每秒取样 " + targetFps + " 帧，已处理 " + shownProcessed
                                         + " 帧 · " + pct + "%");
-                                output.setText("端上计算中...\n"
+                                output.setText("本地分析中...\n"
                                         + "视频: " + originalWidth + "x" + originalHeight + ", " + format(durationMs / 1000.0) + "s\n"
-                                        + "模型输入: " + scaledWidth + "x" + scaledHeight + "\n"
-                                        + "抽样: " + targetFps + "fps, 已处理帧: " + shownProcessed + "\n"
+                                        + "分析尺寸: " + scaledWidth + "x" + scaledHeight + "\n"
+                                        + "取样: 每秒 " + targetFps + " 帧, 已处理帧: " + shownProcessed + "\n"
                                         + "当前进度: " + pct + "%");
                             });
                         }
